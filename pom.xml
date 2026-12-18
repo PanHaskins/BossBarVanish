@@ -85,15 +85,6 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>net.achymake.simplevanish</groupId>
-            <artifactId>SimpleVanish</artifactId>
-            <version>spigot-1.13.2</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/plugins/SimpleVanish-spigot-1.13.2.jar</systemPath>
-            <type>jar</type>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
             <groupId>com.github.Syrent</groupId>
             <artifactId>VelocityVanish</artifactId>
             <version>3.27.2</version>
