@@ -13,23 +13,20 @@ import sk.panhaskins.bossbarvanish.BossBarVanish;
 // This class is for PremiumVanish and SuperVanish plugin
 public class PSVanishPlugins implements Listener {
 
-    private final BossBarVanish plugin;
-
-    public PSVanishPlugins(BossBarVanish plugin) {
-        this.plugin = plugin;
+    public PSVanishPlugins() {
     }
 
     @EventHandler
         public void onVanish(PlayerHideEvent e) {
             Player player = e.getPlayer();
-            plugin.indicator.addPlayer(player);
+            BossBarVanish.indicator.addPlayer(player);
     }
 
     @EventHandler
     public void offVanish(PlayerShowEvent e) {
             Player player = e.getPlayer();
-            if (plugin.indicator.hasBar(player)) {
-                plugin.indicator.removePlayer(player);
+            if (BossBarVanish.indicator.hasBar(player)) {
+                BossBarVanish.indicator.removePlayer(player);
             }
     }
 
@@ -38,7 +35,7 @@ public class PSVanishPlugins implements Listener {
         Player player = e.getPlayer();
         boolean isVanished = VanishAPI.isInvisible(player);
         if(isVanished){
-            plugin.indicator.addPlayer(player);
+            BossBarVanish.indicator.addPlayer(player);
         }
     }
 
@@ -47,8 +44,8 @@ public class PSVanishPlugins implements Listener {
         Player player = e.getPlayer();
         boolean isVanished = VanishAPI.isInvisible(player);
         if(isVanished){
-            if(plugin.indicator.hasBar(player)){
-                plugin.indicator.removePlayer(player);
+            if(BossBarVanish.indicator.hasBar(player)){
+                BossBarVanish.indicator.removePlayer(player);
             }
         }
     }

@@ -10,24 +10,21 @@ import sk.panhaskins.bossbarvanish.BossBarVanish;
 // Last update VelocityVanish 3.27.2
 public class VelocityVanishPlugin implements Listener {
 
-    private final BossBarVanish plugin;
-
-    public VelocityVanishPlugin(BossBarVanish plugin) {
-        this.plugin = plugin;
+    public VelocityVanishPlugin() {
     }
 
     @EventHandler
     public void offVanish(PreUnVanishEvent e){
         Player player = e.getPlayer();
-        if (plugin.indicator.hasBar(player)) {
-            plugin.indicator.removePlayer(player);
+        if (BossBarVanish.indicator.hasBar(player)) {
+            BossBarVanish.indicator.removePlayer(player);
         }
     }
 
     @EventHandler
     public void onVanish(PreVanishEvent e){
         Player player = e.getPlayer();
-        plugin.indicator.addPlayer(player);
+        BossBarVanish.indicator.addPlayer(player);
     }
 
 }

@@ -9,23 +9,21 @@ import sk.panhaskins.bossbarvanish.BossBarVanish;
 
 public class AdvancedVanishPlugin implements Listener {
 
-    private final BossBarVanish plugin;
 
-    public AdvancedVanishPlugin(BossBarVanish plugin) {
-        this.plugin = plugin;
+    public AdvancedVanishPlugin() {
     }
 
     @EventHandler
     public void onVanish(PlayerVanishEvent e) {
         Player player = e.getPlayer();
-        plugin.indicator.addPlayer(player);
+        BossBarVanish.indicator.addPlayer(player);
     }
 
     @EventHandler
     public void offVanish(PlayerUnVanishEvent e) {
         Player player = e.getPlayer();
-        if (plugin.indicator.hasBar(player)) {
-            plugin.indicator.removePlayer(player);
+        if (BossBarVanish.indicator.hasBar(player)) {
+            BossBarVanish.indicator.removePlayer(player);
         }
     }
 }

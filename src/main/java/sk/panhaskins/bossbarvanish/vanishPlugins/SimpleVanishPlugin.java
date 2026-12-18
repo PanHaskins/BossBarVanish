@@ -1,6 +1,7 @@
 package sk.panhaskins.bossbarvanish.vanishPlugins;
 
 import net.achymake.simplevanish.SimpleVanish;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -12,10 +13,8 @@ import sk.panhaskins.bossbarvanish.BossBarVanish;
 
 
 public class SimpleVanishPlugin implements Listener {
-    private final BossBarVanish plugin;
 
-    public SimpleVanishPlugin(BossBarVanish plugin){
-        this.plugin = plugin;
+    public SimpleVanishPlugin() {
     }
 
     @EventHandler
@@ -23,7 +22,7 @@ public class SimpleVanishPlugin implements Listener {
         Player player = e.getPlayer();
         boolean isVanished = SimpleVanish.getDatabase().isVanished(player);
         if(isVanished){
-            plugin.indicator.addPlayer(player);
+            BossBarVanish.indicator.addPlayer(player);
         }
     }
 
@@ -32,8 +31,8 @@ public class SimpleVanishPlugin implements Listener {
         Player player = e.getPlayer();
         boolean isVanished = SimpleVanish.getDatabase().isVanished(player);
         if(isVanished){
-            if(plugin.indicator.hasBar(player)){
-                plugin.indicator.removePlayer(player);
+            if(BossBarVanish.indicator.hasBar(player)){
+                BossBarVanish.indicator.removePlayer(player);
             }
         }
     }
@@ -47,31 +46,31 @@ public class SimpleVanishPlugin implements Listener {
                 if (player.hasPermission("simplevanish.command.vanish")) {
                     boolean isNotVanished = SimpleVanish.getDatabase().isVanished(player);
                     if (!isNotVanished) {
-                        plugin.indicator.addPlayer(player);
+                        BossBarVanish.indicator.addPlayer(player);
                     } else {
-                        if (plugin.indicator.hasBar(player)) {
-                            plugin.indicator.removePlayer(player);
+                        if (BossBarVanish.indicator.hasBar(player)) {
+                            BossBarVanish.indicator.removePlayer(player);
                         }
                     }
                 }
         }
 
-        if(e.getMessage().toLowerCase().startsWith("/vanish ")){
+        if(e.getMessage().regionMatches(true, 0, "/vanish ", 0, 8)){
             String[] args = e.getMessage().split(" ");
 
-            if(args.length > 0){
-                Player target = plugin.getServer().getPlayerExact(args[1]);
-                if(target == null) {
+            if(args.length > 1){
+                Player target = Bukkit.getPlayerExact(args[1]);
+                if(target == null || target != player && target.hasPermission("simplevanish.command.vanish.exempt")) {
                     return;
                 }
 
                 if (player.hasPermission("simplevanish.command.vanish.others")) {
                     boolean isNotVanished = SimpleVanish.getDatabase().isVanished(target);
                     if (!isNotVanished) {
-                        plugin.indicator.addPlayer(target);
+                        BossBarVanish.indicator.addPlayer(target);
                     } else {
-                        if (plugin.indicator.hasBar(target)) {
-                            plugin.indicator.removePlayer(target);
+                        if (BossBarVanish.indicator.hasBar(target)) {
+                            BossBarVanish.indicator.removePlayer(target);
                         }
                     }
                 }

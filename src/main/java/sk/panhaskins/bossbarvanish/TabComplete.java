@@ -12,13 +12,13 @@ public class TabComplete implements TabCompleter {
     List<String> arguments = new ArrayList<>();
 
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (arguments.isEmpty()) {
-            arguments.add("reload");
+        if (this.arguments.isEmpty()) {
+            this.arguments.add("reload");
         }
 
         List<String> argumentsList = new ArrayList<>();
         if (args.length == 1) {
-            for (String list : arguments) {
+            for (String list : this.arguments) {
                 if (list.toLowerCase().startsWith(args[0].toLowerCase()))
                     argumentsList.add(list);
             }

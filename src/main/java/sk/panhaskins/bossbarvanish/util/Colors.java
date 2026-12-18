@@ -259,7 +259,7 @@ public final class Colors {
             }
 
             // ── 2. Brace patterns: {#RRGGBB...} ──
-            if (c == '{' && i + 8 < len && chars[i + 1] == '#' && isHexSequence(chars, i + 2, 6)) {
+            if (c == '{' && i + 8 < len && chars[i + 1] == '#' && isHexSequence(chars, i + 2)) {
                 int afterHex = i + 8;
 
                 // {#RRGGBB} — plain brace hex color
@@ -318,7 +318,7 @@ public final class Colors {
                 char code = Character.toLowerCase(chars[i + 1]);
 
                 // &#RRGGBB / §#RRGGBB — simple hex
-                if (code == '#' && i + 7 < len && isHexSequence(chars, i + 2, 6)) {
+                if (code == '#' && i + 7 < len && isHexSequence(chars, i + 2)) {
                     closeDecorations(decorStack, target);
                     target.append("<#").append(chars, i + 2, 6).append('>');
                     i += 7;
@@ -394,10 +394,9 @@ public final class Colors {
         for (int i = start + 1; i < len; i++) {
             char c = chars[i];
             if (c == '\'' || c == '"') {
-                char quote = c;
                 for (i++; i < len; i++) {
                     if (chars[i] == '\\' && i + 1 < len) { i++; continue; }
-                    if (chars[i] == quote) break;
+                    if (chars[i] == c) break;
                 }
             } else if (c == '>') {
                 return i;
@@ -406,8 +405,8 @@ public final class Colors {
         return -1;
     }
 
-    private static boolean isHexSequence(char[] chars, int start, int count) {
-        for (int j = 0; j < count; j++) {
+    private static boolean isHexSequence(char[] chars, int start) {
+        for (int j = 0; j < 6; j++) {
             if (Character.digit(chars[start + j], 16) < 0) return false;
         }
         return true;

@@ -9,6 +9,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 
@@ -25,13 +26,11 @@ public class Indicator {
 
     public void create() {
         String message = cfg("Config.BossBarMessage");
-        if (!message.isEmpty()) {
-            bossBar = BossBar.bossBar(
-                    Colors.translate(message),
-                    1.0f,
-                    BossBar.Color.valueOf(cfg("Config.Color")),
-                    overlay(cfg("Config.Type")));
-        }
+        this.bossBar = message.isEmpty() ? null : BossBar.bossBar(
+                Colors.translate(message),
+                1.0f,
+                color(cfg("Config.Color")),
+                overlay(cfg("Config.Type")));
     }
 
     public void addPlayer(Player player) {
@@ -45,13 +44,13 @@ public class Indicator {
     }
 
     public boolean hasBar(Player player) {
-        return viewers.contains(player.getUniqueId());
+        return this.viewers.contains(player.getUniqueId());
     }
 
     public void reloadBar() {
         List<Player> current = new ArrayList<>();
-        for (UUID id : viewers) {
-            Player p = plugin.getServer().getPlayer(id);
+        for (UUID id : this.viewers) {
+            Player p = this.plugin.getServer().getPlayer(id);
             if (p != null) current.add(p);
         }
         current.forEach(this::hideBar);
@@ -60,15 +59,13 @@ public class Indicator {
     }
 
     private void showBar(Player player) {
-        if (bossBar != null) {
-            player.showBossBar(bossBar);
-            viewers.add(player.getUniqueId());
-        }
+        if (this.bossBar != null) player.showBossBar(this.bossBar);
+        this.viewers.add(player.getUniqueId());
     }
 
     private void hideBar(Player player) {
-        if (bossBar != null) player.hideBossBar(bossBar);
-        viewers.remove(player.getUniqueId());
+        if (this.bossBar != null) player.hideBossBar(this.bossBar);
+        this.viewers.remove(player.getUniqueId());
     }
 
     private void sendScreen(Player player, String state) {
@@ -88,6 +85,13 @@ public class Indicator {
 
     private static Duration ticks(String path) {
         return Duration.ofMillis(BossBarVanish.config.get().getInt(path) * 50L);
+    }
+
+    private static BossBar.Color color(String name) {
+        BossBar.Color color = BossBar.Color.NAMES.value(name.toLowerCase(Locale.ROOT));
+        if (color != null) return color;
+        Logger.log(Logger.LogLevel.WARNING, "Unknown Color \"" + name + "\" in config.yml, using BLUE");
+        return BossBar.Color.BLUE;
     }
 
     /** Maps the config's Bukkit BarStyle names onto Adventure overlays. */

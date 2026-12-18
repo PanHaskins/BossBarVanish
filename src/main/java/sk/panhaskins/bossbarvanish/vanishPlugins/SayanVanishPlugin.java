@@ -9,24 +9,21 @@ import sk.panhaskins.bossbarvanish.BossBarVanish;
 
 public class SayanVanishPlugin implements Listener {
 
-    private final BossBarVanish plugin;
-
-    public SayanVanishPlugin(BossBarVanish plugin) {
-        this.plugin = plugin;
+    public SayanVanishPlugin() {
     }
 
     @EventHandler
     public void offVanish(BukkitUserUnVanishEvent e){
         Player player = e.getUser().player();
         assert player != null;
-        if (plugin.indicator.hasBar(player)) {
-            plugin.indicator.removePlayer(player);
+        if (BossBarVanish.indicator.hasBar(player)) {
+            BossBarVanish.indicator.removePlayer(player);
         }
     }
 
     @EventHandler
     public void onVanish(BukkitUserVanishEvent e){
         Player player = e.getUser().player();
-        plugin.indicator.addPlayer(player);
+        BossBarVanish.indicator.addPlayer(player);
     }
 }

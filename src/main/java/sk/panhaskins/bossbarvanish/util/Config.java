@@ -21,19 +21,19 @@ public class Config {
     }
 
     public void reloadFiles() {
-        if (file == null)
-            file = new File(this.plugin.getDataFolder(), fileName);
-        if (!file.exists()) {
-            this.plugin.saveResource(fileName, false);
+        if (this.file == null)
+            this.file = new File(this.plugin.getDataFolder(), this.fileName);
+        if (!this.file.exists()) {
+            this.plugin.saveResource(this.fileName, false);
         }
-        customFile = YamlConfiguration.loadConfiguration(file);
+        this.customFile = YamlConfiguration.loadConfiguration(this.file);
 
     }
 
     public FileConfiguration get() {
-        if (customFile == null)
+        if (this.customFile == null)
             reloadFiles();
 
-        return customFile;
+        return this.customFile;
     }
 }

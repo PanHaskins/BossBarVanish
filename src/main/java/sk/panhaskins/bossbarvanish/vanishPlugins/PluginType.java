@@ -19,27 +19,27 @@ public enum PluginType {
 
     private final String name;
     private final String className;
-    private final Boolean isSupported;
+    private final boolean isSupported;
 
-    PluginType(String name, String className, Boolean isSupported) {
+    PluginType(String name, String className, boolean isSupported) {
         this.name = name;
         this.className = className;
         this.isSupported = isSupported;
     }
 
-    public Boolean getIsSupported() {
-        return isSupported;
+    public boolean getIsSupported() {
+        return this.isSupported;
     }
 
     public void registerEvents(BossBarVanish plugin) {
-        if (Bukkit.getPluginManager().getPlugin(name) != null) {
-            Logger.log(Logger.LogLevel.INFO, name + ": &ais found");
-            BossBarVanish.enabledSupportedPlugins.add(name);
-            String classPath = "sk.panhaskins.bossbarvanish.VanishPlugins." + className;
+        if (Bukkit.getPluginManager().getPlugin(this.name) != null) {
+            Logger.log(Logger.LogLevel.INFO, this.name + ": &ais found");
+            BossBarVanish.enabledSupportedPlugins.add(this.name);
+            String classPath = PluginType.class.getPackageName() + "." + this.className;
             try {
                 Class<?> listenerClass = Class.forName(classPath);
-                Constructor<?> constructor = listenerClass.getDeclaredConstructor(BossBarVanish.class);
-                Object instance = constructor.newInstance(plugin);
+                Constructor<?> constructor = listenerClass.getDeclaredConstructor();
+                Object instance = constructor.newInstance();
 
                 if (instance instanceof Listener) {
                     plugin.getServer().getPluginManager().registerEvents((Listener) instance, plugin);
@@ -49,7 +49,7 @@ public enum PluginType {
                 Logger.log(Logger.LogLevel.ERROR, error.getMessage());
             }
         } else {
-            Logger.log(Logger.LogLevel.INFO, name + ": &cnot found");
+            Logger.log(Logger.LogLevel.INFO, this.name + ": &cnot found");
         }
     }
 }
